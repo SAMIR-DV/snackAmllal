@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amllal Food - Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#fff8f0;
+      color: #333;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      background:#fff;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    .logo{
+      font-size:26px;
+      font-weight:700;
+    }
+    .logo span{
+      color:#ff5722;
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:30px;
+    }
+    nav ul li a{
+      text-decoration:none;
+      color:#333;
+      font-weight:500;
+      position:relative;
+      transition:0.3s;
+    }
+    /* HOVER EFFECT */
+    nav ul li a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#ff5722;
+      transition:0.3s;
+    }
+    nav ul li a:hover::after,
+    nav ul li a.active::after{
+      width:100%;
+    }
+    nav ul li a:hover,
+    nav ul li a.active{
+      color:#ff5722;
+    }
+    .btn-nav{
+      background:#ff5722;
+      color:#fff;
+      padding:8px 18px;
+      border-radius:20px;
+      text-decoration:none;
+      transition:0.3s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .btn-nav:hover{
+      background:#e64a19;
+      transform:scale(1.05);
+    }
+
+    /* HERO */
+    .hero{
+      height:70vh;
+      background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+    }
+    .hero h1{
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    .btn{
+      display:inline-block;
+      margin-top:20px;
+      background:#ff5722;
+      color:#fff;
+      padding:12px 30px;
+      border-radius:10px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+    .btn:hover{
+      background:#fff;
+      color:#ff5722;
+      transform:translateY(-3px);
+    }
+
+    /* CARDS */
+    .menu-section{
+      padding:60px 8%;
+      text-align:center;
+    }
+    .menu-section h2{
+      font-size:32px;
+      margin-bottom:40px;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:30px;
+    }
+    .card{
+      background:#fff;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+      transition:all 0.4s ease;
+      cursor:pointer;
+    }
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.15);
+    }
+    .card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      transition:0.4s;
+    }
+    .card:hover img{
+      transform:scale(1.1);
+    }
+    .card-body{
+      padding:20px;
+      text-align:left;
+    }
+    .card-body h3{
+      margin-bottom:8px;
+    }
+    .card-body p{
+      color:#777;
+      font-size:14px;
+    }
+    .card-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:15px;
+    }
+    .price{
+      font-weight:700;
+      color:#ff5722;
+      font-size:18px;
+    }
+    .card-footer button{
+      border:none;
+      background:#111;
+      color:#fff;
+      padding:8px 16px;
+      border-radius:20px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .card-footer button:hover{
+      background:#ff5722;
+    }
+
+    footer{
+      background:#111;
+      color:#aaa;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    hr{
+      color: #e6a211;
+      border: 1px solid #e6a211;
+      margin: 10px 0;
+    }
+
+    /* MODAL CART STYLES */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .cart-modal {
+      background: #fff;
+      width: 90%;
+      max-width: 580px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+      animation: modalSlide 0.3s ease forwards;
+    }
+    @keyframes modalSlide {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      background: #fff;
+      padding: 20px 25px;
+      border-b: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 {
+      font-size: 20px;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-close {
+      background: #f5f5f5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      color: #666;
+      transition: 0.2s;
+    }
+    .modal-close:hover {
+      background: #ff5722;
+      color: #fff;
+    }
+
+    /* STEP INDICATORS */
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background: #fff8f0;
+      border-bottom: 1px solid #ffe8d6;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #aaa;
+    }
+    .step-item.active {
+      color: #ff5722;
+    }
+    .step-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ddd;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .step-item.active .step-number {
+      background: #ff5722;
+    }
+
+    .modal-body {
+      padding: 25px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* STEP 1: ITEM LIST */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .item-info h4 {
+      font-size: 15px;
+      color: #222;
+    }
+    .item-info p {
+      font-size: 13px;
+      color: #ff5722;
+      font-weight: 600;
+    }
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .qty-btn:hover {
+      background: #ff5722;
+      color: #fff;
+      border-color: #ff5722;
+    }
+    .delete-btn {
+      color: #e53935;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    /* STEP 2: FORM */
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #444;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #ff5722;
+      box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+    }
+
+    /* STEP 3: SUMMARY */
+    .summary-box {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .summary-total {
+      border-top: 2px solid #eee;
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ff5722;
+    }
+
+    /* MODAL FOOTER */
+    .modal-footer {
+      padding: 15px 25px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-action {
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-cancel {
+      background: #ffebee;
+      color: #d32f2f;
+    }
+    .btn-cancel:hover {
+      background: #ffcdd2;
+    }
+    .btn-prev {
+      background: #eee;
+      color: #555;
+    }
+    .btn-prev:hover {
+      background: #ddd;
+    }
+    .btn-next {
+      background: #ff5722;
+      color: #fff;
+    }
+    .btn-next:hover {
+      background: #e64a19;
+    }
+    .empty-cart-msg {
+      text-align: center;
+      padding: 30px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">Amllal<span>Food</span></div>
+  <ul>
+    <li><a href="#" class="active">Accueil</a></li>
+    <li><a href="#Food">Food</a></li>
+    <li><a href="#Drink">Drink</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="#" class="btn-nav" id="btn-total">
+    <i class="fa-solid fa-basket-shopping"></i>
+    <span>Commandes (0 DH)</span>
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Le goût authentique du Maroc</h1>
+    <p>Des plats préparés avec amour, des ingrédients 100% frais.</p>
+    <a href="#Food" class="btn">Voir le Menu</a>
+  </div>
+</section>
+
+<section id="Food" class="menu-section">
+  <h2>Notre plats</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwnZ7HlpY-d3MSK9gb41BYGbLUMHfU4dPFG1eGBzeAnA&s=10" alt="Tajine">
+      <div class="card-body">
+        <h3>Tajine Poulet</h3>
+        <p>Poulet, citron confit, épices traditionnelles.</p>
+        <div class="card-footer">
+          <span class="price">85 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8chvr5rRNVwF_-wUHGh0SwE4ojMpwsSs-4CAM1r515Q&s=10" alt="Couscous">
+      <div class="card-body">
+        <h3>Couscous Royal</h3>
+        <p>Semoule fine, 7 légumes, viande, tfaya.</p>
+        <div class="card-footer">
+          <span class="price">100 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=600" alt="Pastilla">
+      <div class="card-body">
+        <h3>Pastilla Fruits de Mer</h3>
+        <p>Croustillante, fruits de mer, amandes.</p>
+        <div class="card-footer">
+          <span class="price">60 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+      
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9puPPo7niJbWOPWcxLpNT3Bi8P3BLKkDkcR1eMM8b5Q&s=10" alt="TKNTIIIZE">
+      <div class="card-body">
+        <h3>TKNTIIIZE</h3>
+        <p> eoufs, légumes, chef Abdellah.</p>
+        <div class="card-footer">
+          <span class="price">15 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh6wU-fjGegQk3j9Nm7B-T2mJbbSQ8fSEEHSdFsIQOfw&s=10" alt="PATS au légume">
+      <div class="card-body">
+        <h3>PATS au légume</h3>
+        <p> pats, légumes, viande,farin.</p>
+        <div class="card-footer">
+          <span class="price">60 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_xB0jvzZ8C6zQXw_2b_zFmteCItAvos6AIQHtMuVBvQ&s=10" alt="Tajine Bar9o9">
+      <div class="card-body">
+        <h3>Tajine Bar9o9</h3>
+        <p> Bar9o9, légumes, viande.</p>
+        <div class="card-footer">
+          <span class="price">70 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr><hr>
+
+<section id="Drink" class="menu-section">
+  <h2>Notre juice</h2>
+  <div class="cards">
+    
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa7N8zGm4DsnsAcjuh8l8kiOE9cMSArq_cbhWHVqMEWw&s=10" alt="juce d'orange">
+      <div class="card-body">
+        <h3>juice d'orange</h3>
+        <p>sucre, un gouts parfait, orange berkan.</p>
+        <div class="card-footer">
+          <span class="price">10 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://I.pinimg.com/736x/a2/60/9a/a2609a822fc36448433766f282d2e660.jpg" alt="juce Royal">
+      <div class="card-body">
+        <h3>juice Royal</h3>
+        <p> avocado de qualité, dattes, akajo</p>
+        <div class="card-footer">
+          <span class="price">20 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOY8T4pqU-J9JpPwKNqEIlgRqVZ5j51PsvkApAvOYS2g&s=10" alt="juce de frise">
+      <div class="card-body">
+        <h3>juice de frise</h3>
+        <p>glacie , fruits de qualité, friseé.</p>
+        <div class="card-footer">
+          <span class="price">15 DH</span>
+          <button>Commander</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="Footer">
+  <p>© 2026 AmllalFood - samir mazouar -Tinejdad</p>
+</footer>
+
+<!-- MODAL PANIER & COMMANDE -->
+<div class="modal-overlay" id="cart-modal">
+  <div class="cart-modal">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-utensils text-orange"></i> Votre Commande</h3>
+      <button class="modal-close" onclick="closeCartModal()">&times;</button>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="stepper">
+      <div class="step-item active" id="step-nav-1">
+        <span class="step-number">1</span> Panier
+      </div>
+      <div class="step-item" id="step-nav-2">
+        <span class="step-number">2</span> Livraison
+      </div>
+      <div class="step-item" id="step-nav-3">
+        <span class="step-number">3</span> Paiement
+      </div>
+    </div>
+
+    <!-- Modal Body Steps -->
+    <div class="modal-body">
+      <!-- STEP 1: Panier -->
+      <div id="step-content-1">
+        <div id="cart-items-container">
+          <!-- Injecté dynamiquement par JS -->
+        </div>
+      </div>
+
+      <!-- STEP 2: Formulaire -->
+      <div id="step-content-2" style="display:none;">
+        <form id="checkout-form">
+          <div class="form-group">
+            <label>Nom complet *</label>
+            <input type="text" id="cust-name" placeholder="Ex: Mohamed AllMI" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" id="cust-phone" placeholder="Ex: 06 xx xx xx xx" required>
+          </div>
+          <div class="form-group">
+            <label>Adresse de livraison (Tinejdad & environs) *</label>
+            <input type="text" id="cust-address" placeholder="Ex: Albour, Tinejdad" required>
+          </div>
+          <div class="form-group">
+            <label>Instructions ou remarques</label>
+            <textarea id="cust-notes" rows="2" placeholder="Sans oignons, piment à côté..."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 3: Confirmation -->
+      <div id="step-content-3" style="display:none;">
+        <h4 style="margin-bottom:12px; font-size:16px;">Récapitulatif final</h4>
+        <div class="summary-box">
+          <div id="summary-items-list"></div>
+          <div class="summary-row summary-total">
+            <span>Total Général</span>
+            <span id="summary-total-price">0 DH</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mode de paiement</label>
+          <select id="payment-method">
+            <option value="cod">Paiement à la livraison (Espèces)</option>
+            <option value="card">Carte bancaire (Sur place)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Controls -->
+    <div class="modal-footer">
+      <button class="btn-action btn-cancel" onclick="cancelOrder()">
+        <i class="fa-solid fa-trash-can"></i> Annuler la commande
+      </button>
+      
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action btn-prev" id="btn-prev" onclick="changeStep(-1)" style="display:none;">
+          <i class="fa-solid fa-chevron-left"></i> Précédent
+        </button>
+        <button class="btn-action btn-next" id="btn-next" onclick="changeStep(1)">
+          Suivant <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ==========================================
+  // STATE & DATA MANAGEMENT
+  // ==========================================
+  let totalPrix = 0;
+  let articlesCommandes = {};
+  let currentStep = 1;
+
+  const btnTotal = document.getElementById('btn-total');
+  const orderButtons = document.querySelectorAll('.card-footer button');
+  const modal = document.getElementById('cart-modal');
+
+  // ==========================================
+  // 1. ADD TO CART LOGIC
+  // ==========================================
+  orderButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      const card = e.target.closest('.card');
+      const itemTitle = card.querySelector('h3').innerText;
+      const priceText = card.querySelector('.price').innerText;
+      const itemPrice = parseInt(priceText.replace(/[^0-9]/g, ''));
+
+      totalPrix += itemPrice;
+
+      if (articlesCommandes[itemTitle]) {
+        articlesCommandes[itemTitle].quantite += 1;
+        articlesCommandes[itemTitle].totalPlat += itemPrice;
+      } else {
+        articlesCommandes[itemTitle] = {
+          prixUnitaire: itemPrice,
+          quantite: 1,
+          totalPlat: itemPrice
+        };
+      }
+
+      updateTotalButton();
+
+      button.style.transform = 'scale(0.95)';
+      button.innerText = 'Ajouté ! ✓';
+      button.style.background = '#4CAF50';
+
+      setTimeout(() => {
+        button.style.transform = 'scale(1)';
+        button.innerText = 'Commander';
+        button.style.background = '#111';
+      }, 1200);
+    });
+  });
+
+  function updateTotalButton() {
+    if (btnTotal) {
+      const totalItems = Object.values(articlesCommandes).reduce((acc, curr) => acc + curr.quantite, 0);
+      btnTotal.querySelector('span').innerText = `Commandes (${totalPrix} DH)`;
+      btnTotal.style.transform = 'scale(1.08)';
+      setTimeout(() => {
+        btnTotal.style.transform = 'scale(1)';
+      }, 200);
+    }
+  }
+
+  // ==========================================
+  // 2. MODAL & STEP WIZARD NAVIGATION
+  // ==========================================
+  btnTotal.addEventListener('click', (e) => {
+    e.preventDefault();
+    openCartModal();
+  });
+
+  window.openCartModal = function() {
+    currentStep = 1;
+    renderStep();
+    modal.classList.add('active');
+  };
+
+  window.closeCartModal = function() {
+    modal.classList.remove('active');
+  };
+
+  window.changeStep = function(delta) {
+    if (delta > 0) {
+      // Validate step before proceeding
+      if (currentStep === 1) {
+        if (Object.keys(articlesCommandes).length === 0) {
+          alert("Votre panier est vide ! Ajoutez des plats avant de continuer.");
+          return;
+        }
+      } else if (currentStep === 2) {
+        const name = document.getElementById('cust-name').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const address = document.getElementById('cust-address').value.trim();
+
+        if (!name || !phone || !address) {
+          alert("Veuillez remplir tous les champs obligatoires (Nom, Téléphone et Adresse).");
+          return;
+        }
+      } else if (currentStep === 3) {
+        // Finalize order
+        submitFinalOrder();
+        return;
+      }
+    }
+
+    currentStep += delta;
+    renderStep();
+  };
+
+  function renderStep() {
+    // Hide all step contents
+    document.getElementById('step-content-1').style.display = 'none';
+    document.getElementById('step-content-2').style.display = 'none';
+    document.getElementById('step-content-3').style.display = 'none';
+
+    // Reset step nav indicators
+    document.querySelectorAll('.step-item').forEach((el, idx) => {
+      if (idx + 1 <= currentStep) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+
+    // Display active step content
+    document.getElementById(`step-content-${currentStep}`).style.display = 'block';
+
+    // Buttons visibility logic
+    const prevBtn = document.getElementById('btn-prev');
+    const nextBtn = document.getElementById('btn-next');
+
+    if (currentStep === 1) {
+      prevBtn.style.display = 'none';
+      nextBtn.innerHTML = 'Suivant <i class="fa-solid fa-chevron-right"></i>';
+      renderCartItems();
+    } else if (currentStep === 2) {
+      prevBtn.style.display = 'inline-flex';
+      nextBtn.innerHTML = 'Suivant <i class="fa-solid fa-chevron-right"></i>';
+    } else if (currentStep === 3) {
+      prevBtn.style.display = 'inline-flex';
+      nextBtn.innerHTML = 'Valider la commande <i class="fa-solid fa-check"></i>';
+      renderSummary();
+    }
+  }
+
+  // ==========================================
+  // 3. CART CONTENT RENDERING & ACTIONS
+  // ==========================================
+  function renderCartItems() {
+    const container = document.getElementById('cart-items-container');
+
+    if (Object.keys(articlesCommandes).length === 0) {
+      container.innerHTML = `
+        <div class="empty-cart-msg">
+          <i class="fa-solid fa-cart-shopping" style="font-size:36px; margin-bottom:10px; color:#ccc;"></i>
+          <p>Votre panier est encore vide.</p>
+        </div>`;
+      return;
+    }
+
+    let html = '';
+    for (let title in articlesCommandes) {
+      const item = articlesCommandes[title];
+      html += `
+        <div class="cart-item">
+          <div class="item-info">
+            <h4>${title}</h4>
+            <p>${item.totalPlat} DH (${item.prixUnitaire} DH)</p>
+          </div>
+          <div class="item-controls">
+            <button class="qty-btn" onclick="updateQty('${title}', -1)">-</button>
+            <span style="font-weight:600;">${item.quantite}</span>
+            <button class="qty-btn" onclick="updateQty('${title}', 1)">+</button>
+            <button class="delete-btn" onclick="removeItem('${title}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div style="margin-top:20px; text-align:right; font-weight:700; font-size:16px; color:#ff5722;">
+        Total: ${totalPrix} DH
+      </div>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  window.updateQty = function(title, change) {
+    if (articlesCommandes[title]) {
+      const item = articlesCommandes[title];
+      item.quantite += change;
+
+      if (item.quantite <= 0) {
+        removeItem(title);
+        return;
+      }
+
+      item.totalPlat = item.quantite * item.prixUnitaire;
+      recalculateTotal();
+      renderCartItems();
+      updateTotalButton();
+    }
+  };
+
+  window.removeItem = function(title) {
+    if (articlesCommandes[title]) {
+      delete articlesCommandes[title];
+      recalculateTotal();
+      renderCartItems();
+      updateTotalButton();
+    }
+  };
+
+  function recalculateTotal() {
+    totalPrix = Object.values(articlesCommandes).reduce((acc, curr) => acc + curr.totalPlat, 0);
+  }
+
+  window.cancelOrder = function() {
+    if (confirm("Êtes-vous sûr de vouloir annuler et vider la commande ?")) {
+      articlesCommandes = {};
+      totalPrix = 0;
+      updateTotalButton();
+      closeCartModal();
+      document.getElementById('checkout-form').reset();
+    }
+  };
+
+  function renderSummary() {
+    const listContainer = document.getElementById('summary-items-list');
+    let html = '';
+    for (let title in articlesCommandes) {
+      const item = articlesCommandes[title];
+      html += `
+        <div class="summary-row">
+          <span>${title} (x${item.quantite})</span>
+          <span>${item.totalPlat} DH</span>
+        </div>
+      `;
+    }
+    listContainer.innerHTML = html;
+    document.getElementById('summary-total-price').innerText = `${totalPrix} DH`;
+  }
+
+  function submitFinalOrder() {
+    const name = document.getElementById('cust-name').value;
+    alert(`🎉 Merci ${name} ! Votre commande chez Amllal Food de ${totalPrix} DH a été enregistrée avec succès. Nous vous contacterons rapidement.`);
+    
+    // Reset wizard & cart
+    articlesCommandes = {};
+    totalPrix = 0;
+    updateTotalButton();
+    closeCartModal();
+    document.getElementById('checkout-form').reset();
+  }
+
+  // ==========================================
+  // 4. SMOOTH SCROLL & SCROLLSPY
+  // ==========================================
+  const navLinks = document.querySelectorAll('nav ul li a[href^="#"], .hero a[href^="#"]');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId !== '#') {
+        e.preventDefault();
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const mainNavLinks = document.querySelectorAll('nav ul li a');
+
+  window.addEventListener('scroll', () => {
+    let currentSection = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) {
+        currentSection = section.getAttribute('id');
+      }
+    });
+
+    mainNavLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${currentSection}`) {
+        link.classList.add('active');
+      } else if (window.scrollY < 200 && link.getAttribute('href') === '#') {
+        link.classList.add('active');
+      }
+    });
+  });
+
+});
+</script>
+</body>
+</html>
